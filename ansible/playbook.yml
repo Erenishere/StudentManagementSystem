@@ -1,0 +1,21 @@
+---
+- name: Configure local application environment
+  hosts: local
+  vars:
+    project_dir: "{{ playbook_dir }}/.."
+  tasks:
+    - name: Install Python virtual environment support (Debian or Ubuntu)
+      become: true
+      ansible.builtin.apt:
+        name: python3-venv
+        state: present
+    - name: Install application dependencies in virtual environment
+      ansible.builtin.pip:
+        requirements: "{{ project_dir }}/requirements-dev.txt"
+        virtualenv: "{{ project_dir }}/.venv"
+        virtualenv_command: python3 -m venv
+    - name: Configure deployment version
+      ansible.builtin.copy:
+        dest: "{{ project_dir }}/.env"
+        content: "APP_VERSION=1.0\n"
+        mode: '0644'
