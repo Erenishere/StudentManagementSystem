@@ -1,0 +1,25 @@
+name: Student Management CI
+on:
+  push:
+    branches: [main, development, 'feature/**']
+  pull_request:
+    branches: [main, development]
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: python -m compileall -q app.py tests
+      - run: ruff check app.py tests
+      - run: python -m pytest -v
+      - run: docker compose build
+      - run: docker compose up -d --wait
+      - run: curl --fail http://localhost:8080/health
+      - if: always()
+        run: docker compose down -v
