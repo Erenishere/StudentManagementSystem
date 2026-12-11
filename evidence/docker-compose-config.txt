@@ -1,0 +1,42 @@
+$ docker --version && docker compose version
+Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+Docker Compose version 2.40.3+ds1-0ubuntu1~24.04.1
+
+$ docker compose config   # validates and renders compose.yaml
+name: final
+services:
+  web:
+    build:
+      context: /home/hatch/workspace/devops-assignment2/final
+      dockerfile: Dockerfile
+    environment:
+      APP_VERSION: "1.0"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://localhost:8000/health')
+      timeout: 3s
+      interval: 10s
+      retries: 5
+    image: student-management:1.0
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8000
+        published: "8080"
+        protocol: tcp
+    volumes:
+      - type: volume
+        source: student_data
+        target: /data
+        volume: {}
+networks:
+  default:
+    name: final_default
+volumes:
+  student_data:
+    name: final_student_data

@@ -1,0 +1,18 @@
+$ ruff check app.py tests
+All checks passed!
+
+$ python -m pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0 -- /home/hatch/workspace/devops-assignment2/final/../student-devops/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/hatch/workspace/devops-assignment2/final
+collecting ... collected 6 items
+
+tests/test_app.py::test_view PASSED                                      [ 16%]
+tests/test_app.py::test_add PASSED                                       [ 33%]
+tests/test_app.py::test_update PASSED                                    [ 50%]
+tests/test_app.py::test_delete PASSED                                    [ 66%]
+tests/test_app.py::test_invalid PASSED                                   [ 83%]
+tests/test_app.py::test_health PASSED                                    [100%]
+
+============================== 6 passed in 0.25s ===============================

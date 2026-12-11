@@ -1,0 +1,25 @@
+$ ansible-playbook -i ansible/inventory.ini ansible/playbook.yml   # first run
+PLAY [Configure local application environment] *********************************
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+TASK [Install Python virtual environment support (Debian or Ubuntu)] ***********
+ok: [localhost]
+TASK [Install application dependencies in virtual environment] *****************
+changed: [localhost]
+TASK [Configure deployment version] ********************************************
+changed: [localhost]
+PLAY RECAP *********************************************************************
+localhost                  : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+$ ansible-playbook -i ansible/inventory.ini ansible/playbook.yml   # second run (idempotency)
+PLAY [Configure local application environment] *********************************
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+TASK [Install Python virtual environment support (Debian or Ubuntu)] ***********
+ok: [localhost]
+TASK [Install application dependencies in virtual environment] *****************
+ok: [localhost]
+TASK [Configure deployment version] ********************************************
+ok: [localhost]
+PLAY RECAP *********************************************************************
+localhost                  : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
